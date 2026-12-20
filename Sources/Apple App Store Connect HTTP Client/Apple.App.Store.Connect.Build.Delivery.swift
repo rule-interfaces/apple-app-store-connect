@@ -1,6 +1,6 @@
 #if HTTPClient
     public import Apple_App_Store_Connect
-    public import Byte
+    import Byte
     public import HTTP
     public import HTTP_Client
     import HTTP_Client_Interface
@@ -34,7 +34,7 @@
                 try await api.uploads.create(.init(.init(version: package.version, build: package.build, platform: package.platform), app: app.id))
             }
             let file = try await asked { () async throws(Apple.App.Store.Connect.Failure) in
-                try await api.files.create(.init(.init(name: package.name, size: package.bytes.count, platform: package.platform), upload: upload.data.id))
+                try await api.files.create(.init(.init(name: package.name, size: Cardinal(UInt(package.bytes.count)), platform: package.platform), upload: upload.data.id))
             }
             guard let parts = file.data.attributes.uploadOperations, !parts.isEmpty else { throw .partless }
             for part in parts {
@@ -53,7 +53,7 @@
         }
 
         func send(_ part: Apple.App.Store.Connect.Build.Upload.File.Part, of bytes: [Byte]) async throws(Failure) {
-            guard part.offset >= 0, part.length >= 0, part.offset + part.length <= bytes.count else {
+            guard part.offset + part.length <= Cardinal(UInt(bytes.count)) else {
                 throw .part(offset: part.offset, "the part lies outside the file's \(bytes.count) bytes")
             }
             let address: IETF.RFC.`3986`.URI
@@ -68,7 +68,7 @@
                 method: IETF.RFC.`9110`.Method(rawValue: part.method),
                 target: .resource(address),
                 headers: IETF.RFC.`9110`.Message.Headers(headers),
-                content: Array(bytes[part.offset..<(part.offset + part.length)])
+                content: Array(bytes[Int(bitPattern: part.offset)..<Int(bitPattern: part.offset + part.length)])
             )
             let response: IETF.RFC.`9110`.Message.Response<[Byte]>
             do throws(HTTP.Client.Error) {

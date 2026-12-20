@@ -1,4 +1,5 @@
 import Byte
+public import Cardinal
 import IETF_RFC_7519
 
 extension Apple.App.Store.Connect {
@@ -7,10 +8,10 @@ extension Apple.App.Store.Connect {
 
         public init(
             _ key: Apple.App.Store.Connect.Key,
-            issued: Swift.Int,
-            lifetime: Swift.Int = Apple.App.Store.Connect.Token.lifetime
+            issued: Cardinal,
+            lifetime: Cardinal = Apple.App.Store.Connect.Token.lifetime
         ) throws(Apple.App.Store.Connect.Token.Error) {
-            guard (1...Self.lifetime).contains(lifetime) else { throw .lifetime(lifetime) }
+            guard lifetime >= 1, lifetime <= Self.lifetime else { throw .lifetime(lifetime) }
             guard Self.plain(key.id), Self.plain(key.issuer) else { throw .identifier }
             let header = Array(#"{"alg":"ES256","kid":"\#(key.id)","typ":"JWT"}"#.utf8).map(Byte.init(bitPattern:))
             let payload = Array(
@@ -34,7 +35,7 @@ extension Apple.App.Store.Connect {
 }
 
 extension Apple.App.Store.Connect.Token {
-    public static let lifetime: Swift.Int = 20 * 60
+    public static let lifetime: Cardinal = 1200
 
     static func plain(_ text: Swift.String) -> Swift.Bool {
         !text.isEmpty && text.utf8.allSatisfy { ($0 >= 0x30 && $0 <= 0x39) || ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) || $0 == 0x2D }

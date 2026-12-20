@@ -10,17 +10,17 @@ extension Apple.App.Store.Connect.Build.Upload {
         public var fileName: String
         // swift-linter:disable:next compound identifier
         // REASON: App Store Connect names this JSON field `fileSize`; the coded key is this property's name.
-        public var fileSize: Int
+        public var fileSize: Cardinal
         public var uti: String
 
-        public init(assetType: String, fileName: String, fileSize: Int, uti: String) {
+        public init(assetType: String, fileName: String, fileSize: Cardinal, uti: String) {
             self.assetType = assetType
             self.fileName = fileName
             self.fileSize = fileSize
             self.uti = uti
         }
 
-        public init(name: String, size: Int, platform: Apple.App.Store.Connect.Platform) {
+        public init(name: String, size: Cardinal, platform: Apple.App.Store.Connect.Platform) {
             self.init(assetType: "ASSET", fileName: name, fileSize: size, uti: platform.uti)
         }
     }
