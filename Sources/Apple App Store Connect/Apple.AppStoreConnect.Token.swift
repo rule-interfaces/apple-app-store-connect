@@ -2,14 +2,11 @@ import Byte
 import IETF_RFC_7519
 
 extension Apple.AppStoreConnect {
-    /// The bearer token every request to the App Store Connect API carries: an ES256 JSON Web Token that lives at most 20 minutes.
     public struct Token: Sendable, Hashable, CustomStringConvertible {
         public let description: Swift.String
 
-        /// The longest life Apple allows a token.
         public static let lifetime: Swift.Int = 20 * 60
 
-        /// Signs a token that Apple accepts from `issued` for `lifetime` seconds (at most 20 minutes).
         public init(
             _ key: Apple.AppStoreConnect.Key,
             issued: Swift.Int,
@@ -39,15 +36,5 @@ extension Apple.AppStoreConnect {
         static func plain(_ text: Swift.String) -> Swift.Bool {
             !text.isEmpty && text.utf8.allSatisfy { ($0 >= 0x30 && $0 <= 0x39) || ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) || $0 == 0x2D }
         }
-    }
-}
-
-extension Apple.AppStoreConnect.Token {
-    public enum Error: Swift.Error, Hashable, Sendable {
-        /// A token lives from one second to 20 minutes.
-        case lifetime(Swift.Int)
-
-        /// The key's identifier or issuer holds a character that Apple's identifiers do not have.
-        case identifier
     }
 }

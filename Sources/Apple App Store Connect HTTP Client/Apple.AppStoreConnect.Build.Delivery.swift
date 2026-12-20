@@ -26,36 +26,6 @@
     }
 
     extension Apple.AppStoreConnect.Build.Delivery {
-        public struct Package: Sendable {
-            public let bytes: [Byte]
-            public let name: String
-            public let bundle: String
-            public let version: String
-            public let build: String
-            public let platform: Apple.AppStoreConnect.Platform
-
-            public init(bytes: [Byte], name: String, bundle: String, version: String, build: String, platform: Apple.AppStoreConnect.Platform) {
-                self.bytes = bytes
-                self.name = name
-                self.bundle = bundle
-                self.version = version
-                self.build = build
-                self.platform = platform
-            }
-        }
-
-        @frozen public enum Failure: Swift.Error, Hashable, Sendable {
-            case unknown(bundle: String)
-
-            case api(Apple.AppStoreConnect.Failure)
-
-            case partless
-
-            case part(offset: Int, String)
-        }
-    }
-
-    extension Apple.AppStoreConnect.Build.Delivery {
         @discardableResult
         public func deliver(_ package: Package) async throws(Failure) -> String {
             let found = try await asked { () async throws(Apple.AppStoreConnect.Failure) in try await api.apps.find(bundle: package.bundle) }
