@@ -7,7 +7,6 @@ import ISO_8825
 public import NIST_FIPS_186_5
 
 extension Apple.AppStoreConnect {
-    /// An App Store Connect API key: the identifier Apple gave it, the issuer of the team and the private key of its `.p8` file.
     public struct Key: Sendable {
         public let id: Swift.String
 
@@ -21,7 +20,6 @@ extension Apple.AppStoreConnect {
             self.privateKey = privateKey
         }
 
-        /// Reads the `.p8` file Apple gives out: a PEM message labelled PRIVATE KEY, holding a PKCS #8 key on the curve P-256.
         public init(id: Swift.String, issuer: Swift.String, pem text: some StringProtocol) throws(Apple.AppStoreConnect.Key.Error) {
             let message: IETF.RFC.`7468`.Message
             do throws(IETF.RFC.`7468`.Error) {
@@ -58,5 +56,5 @@ extension Apple.AppStoreConnect.Key {
         privateKey.signature(for: message)
     }
 
-    public var publicKey: NIST.FIPS.`186`.`5`.ECDSA.P256.PublicKey { privateKey.publicKey }
+    public var verifier: NIST.FIPS.`186`.`5`.ECDSA.P256.PublicKey { privateKey.publicKey }
 }

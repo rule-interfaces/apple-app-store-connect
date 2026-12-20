@@ -5,7 +5,11 @@ extension Apple.AppStoreConnect.Build.Upload {
     @Coded
     @frozen public struct File: JSON.Coded, Hashable, Sendable {
         public var assetType: String
+        // swift-linter:disable:next compound identifier
+        // REASON: App Store Connect names this JSON field `fileName`; the coded key is this property's name.
         public var fileName: String
+        // swift-linter:disable:next compound identifier
+        // REASON: App Store Connect names this JSON field `fileSize`; the coded key is this property's name.
         public var fileSize: Int
         public var uti: String
 
@@ -83,6 +87,8 @@ extension Apple.AppStoreConnect.Build.Upload.File.Creation {
 
     @Coded
     @frozen public struct Relationships: JSON.Coded, Hashable, Sendable {
+        // swift-linter:disable:next compound identifier
+        // REASON: App Store Connect names this JSON field `buildUpload`; the coded key is this property's name.
         public var buildUpload: Apple.AppStoreConnect.Resource.Link
 
         public init(buildUpload: Apple.AppStoreConnect.Resource.Link) {
@@ -107,6 +113,8 @@ extension Apple.AppStoreConnect.Build.Upload.File.Created {
 
     @Coded(nulls: .omitted)
     @frozen public struct Attributes: JSON.Coded, Hashable, Sendable {
+        // swift-linter:disable:next compound identifier
+        // REASON: App Store Connect names this JSON field `uploadOperations`; the coded key is this property's name.
         public var uploadOperations: [Apple.AppStoreConnect.Build.Upload.File.Part]?
 
         public init(uploadOperations: [Apple.AppStoreConnect.Build.Upload.File.Part]? = nil) {

@@ -4,7 +4,11 @@ public import JSON_Macros
 extension Apple.AppStoreConnect.Build {
     @Coded
     @frozen public struct Upload: JSON.Coded, Hashable, Sendable {
+        // swift-linter:disable:next compound identifier
+        // REASON: App Store Connect names this JSON field `cfBundleShortVersionString`; the coded key is this property's name.
         public var cfBundleShortVersionString: String
+        // swift-linter:disable:next compound identifier
+        // REASON: App Store Connect names this JSON field `cfBundleVersion`; the coded key is this property's name.
         public var cfBundleVersion: String
         public var platform: String
 
