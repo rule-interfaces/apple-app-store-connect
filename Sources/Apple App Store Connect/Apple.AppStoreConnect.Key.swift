@@ -44,14 +44,14 @@ extension Apple.AppStoreConnect {
             }
             self.init(id: id, issuer: issuer, privateKey: key)
         }
-
-        static func padded(_ scalar: [UInt8]) -> [UInt8] {
-            [UInt8](repeating: 0, count: Swift.max(0, 32 - scalar.count)) + scalar
-        }
     }
 }
 
 extension Apple.AppStoreConnect.Key {
+    static func padded(_ scalar: [UInt8]) -> [UInt8] {
+        [UInt8](repeating: 0, count: Swift.max(0, 32 - scalar.count)) + scalar
+    }
+
     func signature(for message: [UInt8]) -> NIST.FIPS.`186`.`5`.ECDSA.P256.Signature {
         privateKey.signature(for: message)
     }

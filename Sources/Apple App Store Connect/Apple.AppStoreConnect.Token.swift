@@ -5,8 +5,6 @@ extension Apple.AppStoreConnect {
     public struct Token: Sendable, Hashable, CustomStringConvertible {
         public let description: Swift.String
 
-        public static let lifetime: Swift.Int = 20 * 60
-
         public init(
             _ key: Apple.AppStoreConnect.Key,
             issued: Swift.Int,
@@ -32,9 +30,13 @@ extension Apple.AppStoreConnect {
                 throw .identifier
             }
         }
+    }
+}
 
-        static func plain(_ text: Swift.String) -> Swift.Bool {
-            !text.isEmpty && text.utf8.allSatisfy { ($0 >= 0x30 && $0 <= 0x39) || ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) || $0 == 0x2D }
-        }
+extension Apple.AppStoreConnect.Token {
+    public static let lifetime: Swift.Int = 20 * 60
+
+    static func plain(_ text: Swift.String) -> Swift.Bool {
+        !text.isEmpty && text.utf8.allSatisfy { ($0 >= 0x30 && $0 <= 0x39) || ($0 >= 0x41 && $0 <= 0x5A) || ($0 >= 0x61 && $0 <= 0x7A) || $0 == 0x2D }
     }
 }
