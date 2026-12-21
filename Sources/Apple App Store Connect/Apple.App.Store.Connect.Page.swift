@@ -1,4 +1,5 @@
 public import Coder
+internal import IETF_RFC_3986
 public import JSON
 
 extension Apple.App.Store.Connect {
@@ -29,7 +30,13 @@ extension Apple.App.Store.Connect.Page {
         get throws(JSON.Error) {
             let link = json["links"]["next"]
             guard !link.isNull else { return nil }
-            guard let address = Apple.App.Store.Connect.Address(next: String(link)) else {
+            let uri: IETF.RFC.`3986`.URI
+            do throws(IETF.RFC.`3986`.Error) {
+                uri = try IETF.RFC.`3986`.URI(String(link))
+            } catch {
+                throw .typeMismatch(expected: "the address of the next page", got: String(link))
+            }
+            guard let address = Apple.App.Store.Connect.Address(next: uri) else {
                 throw .typeMismatch(expected: "the address of the next page", got: String(link))
             }
             return address

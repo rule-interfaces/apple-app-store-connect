@@ -7,18 +7,18 @@ extension Apple.App.Store.Connect {
 }
 
 extension Apple.App.Store.Connect.Address {
-    public init?(next link: String) {
+    public init?(next link: IETF.RFC.`3986`.URI) {
+        guard let reference = link.pathAndQuery, reference.hasPrefix("/v") else { return nil }
         do throws(IETF.RFC.`3986`.Error) {
-            guard let reference = try IETF.RFC.`3986`.URI(link).pathAndQuery, reference.hasPrefix("/v") else { return nil }
             self.init(uri: try IETF.RFC.`3986`.URI(reference))
         } catch {
             return nil
         }
     }
 
-    init(_ path: [String], _ query: [(name: String, value: String)] = []) {
+    init(_ segments: [String], _ query: [(name: String, value: String)] = []) {
         let fields = query.map { Self.escaped($0.name) + "=" + Self.escaped($0.value) }.joined(separator: "&")
-        self.init(uri: IETF.RFC.`3986`.URI(unchecked: "/v1/" + path.map(Self.escaped).joined(separator: "/") + (fields.isEmpty ? "" : "?" + fields)))
+        self.init(uri: IETF.RFC.`3986`.URI(unchecked: "/v1/" + segments.map(Self.escaped).joined(separator: "/") + (fields.isEmpty ? "" : "?" + fields)))
     }
 
     static func escaped(_ text: String) -> String {
