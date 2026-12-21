@@ -14,9 +14,15 @@ let package = Package(
     products: [
         .library(name: "Apple App Store Connect", targets: ["Apple App Store Connect"]),
         .library(name: "Apple App Store Connect HTTP Client", targets: ["Apple App Store Connect HTTP Client"]),
+        .library(name: "Apple App Store Connect Release", targets: ["Apple App Store Connect Release"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Apple App Store Connect HTTP Client: the API's origin and the bearer token over http-client, and the delivery of a build")
+        .trait(name: "HTTPClient", description: "Apple App Store Connect HTTP Client: the API's origin and the bearer token over http-client, and the delivery of a build"),
+        .trait(
+            name: "Release",
+            description: "Apple App Store Connect Release: the answer to release's upload contract, over the delivery of a build",
+            enabledTraits: ["HTTPClient"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -41,6 +47,19 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-8824", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8825", branch: "main"),
         .package(url: "https://github.com/rule-codes/nist-fips-186-5", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/path", branch: "main"),
+        .package(url: "https://github.com/rule-codes/plist", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/file-system",
+            branch: "main",
+            traits: [.trait(name: "Interface", condition: .when(traits: ["Release"]))]
+        ),
+        .package(
+            url: "https://github.com/rule-codes/release",
+            branch: "main",
+            traits: [.trait(name: "App", condition: .when(traits: ["Release"]))]
+        ),
     ],
     targets: [
         .target(
@@ -66,6 +85,7 @@ let package = Package(
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .target(
@@ -79,6 +99,24 @@ let package = Package(
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
+        ),
+        .target(
+            name: "Apple App Store Connect Release",
+            dependencies: [
+                .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect HTTP Client"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Release"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Release"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Release"])),
+                .product(name: "File System Interface", package: "file-system", condition: .when(traits: ["Release"])),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["Release"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["Release"])),
+                .product(name: "HTTP Router Interface", package: "http-router", condition: .when(traits: ["Release"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Release"])),
+                .product(name: "Plist", package: "plist", condition: .when(traits: ["Release"])),
+                .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
             ]
         ),
         .testTarget(
@@ -99,6 +137,21 @@ let package = Package(
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "Apple App Store Connect Release Tests",
+            dependencies: [
+                .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect Release"),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Release"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Release"])),
+                .product(name: "File System Interface", package: "file-system", condition: .when(traits: ["Release"])),
+                .product(name: "HTTP", package: "http", condition: .when(traits: ["Release"])),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["Release"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Release"])),
+                .product(name: "Path", package: "path", condition: .when(traits: ["Release"])),
+                .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
             ]
         ),
     ],

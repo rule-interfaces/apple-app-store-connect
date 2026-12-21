@@ -19,4 +19,28 @@
             case part(offset: Cardinal, String)
         }
     }
+
+    extension Apple.App.Store.Connect.Build.Delivery.Failure: CustomStringConvertible {
+        public var description: String {
+            switch self {
+            case .unknown(let bundle):
+                "the team has no app with the bundle identifier \(bundle)"
+
+            case .api(.refused(let error, let status)):
+                "Apple refused the request with \(status.code): " + (error.map(\.description) ?? "no reason given")
+
+            case .api(.unreachable):
+                "App Store Connect could not be reached"
+
+            case .api(.unreadable):
+                "App Store Connect gave an answer that does not read"
+
+            case .partless:
+                "Apple named no part to upload"
+
+            case .part(let offset, let reason):
+                "the part at byte \(offset) was not taken: \(reason)"
+            }
+        }
+    }
 #endif
