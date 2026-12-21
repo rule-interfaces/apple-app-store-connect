@@ -11,6 +11,7 @@
     import Path
     import Plist
     public import Release_App
+    import Version
 
     extension Release.App.Upload {
         public static func connect(
@@ -86,7 +87,7 @@
             } catch {
                 throw .init("could not read \(folder.string)/\(name)")
             }
-            return .init(bytes: bytes, name: name, bundle: bundle, version: version, build: build, platform: target)
+            return .init(bytes: bytes, name: name, bundle: bundle, version: Version.Opaque(version), build: Version.Opaque(build), platform: target)
         }
     }
 #endif

@@ -40,7 +40,7 @@
             for part in parts {
                 try await send(part, of: package.bytes)
             }
-            _ = try await asked { () async throws(Apple.App.Store.Connect.Failure) in try await api.files.commit(id: file.data.id, .init(file: file.data.id)) }
+            _ = try await asked { () async throws(Apple.App.Store.Connect.Failure) in try await api.files.commit(id: file.data.id, .init(id: file.data.id)) }
             return upload.data.id
         }
 
@@ -56,17 +56,15 @@
             guard part.offset + part.length <= Cardinal(UInt(bytes.count)) else {
                 throw .part(offset: part.offset, "the part lies outside the file's \(bytes.count) bytes")
             }
-            let address: IETF.RFC.`3986`.URI
             let headers: [IETF.RFC.`9110`.Field]
             do {
-                address = try IETF.RFC.`3986`.URI(part.url)
                 headers = try part.requestHeaders.map { header throws(IETF.RFC.`9110`.Field.Error) in try .init(name: header.name, value: header.value) }
             } catch {
-                throw .part(offset: part.offset, "the part's address or headers do not read")
+                throw .part(offset: part.offset, "the part's headers do not read")
             }
             let request = IETF.RFC.`9110`.Message.Request<[Byte]>(
                 method: IETF.RFC.`9110`.Method(rawValue: part.method),
-                target: .resource(address),
+                target: .resource(part.url),
                 headers: IETF.RFC.`9110`.Message.Headers(headers),
                 content: Array(bytes[Int(bitPattern: part.offset)..<Int(bitPattern: part.offset + part.length)])
             )

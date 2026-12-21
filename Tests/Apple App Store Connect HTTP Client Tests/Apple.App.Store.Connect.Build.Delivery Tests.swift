@@ -7,6 +7,7 @@
     import IETF_RFC_9110
     import Synchronization
     import Testing
+    import Version
 
     @Suite(.timeLimit(.minutes(1)))
     struct `Apple.App.Store.Connect.Build.Delivery Tests` {
@@ -54,8 +55,8 @@
             bytes: [1, 2, 3, 4, 5].map(Byte.init(bitPattern:)),
             name: "Example.ipa",
             bundle: "com.example.app",
-            version: "1.2",
-            build: "7",
+            version: Version.Opaque("1.2"),
+            build: Version.Opaque("7"),
             platform: .iOS
         )
 

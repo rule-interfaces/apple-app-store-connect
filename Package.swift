@@ -33,7 +33,8 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
-        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
+        .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros", "IETF_RFC_3986", "Version"]),
+        .package(url: "https://github.com/rule-codes/version", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
@@ -82,8 +83,12 @@ let package = Package(
                 .product(name: "HTTP Router JSON", package: "http-router"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
+                .product(name: "JSON IETF RFC 3986", package: "json"),
+                .product(name: "JSON Version", package: "json"),
+                .product(name: "Version", package: "version"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Cardinal", package: "cardinal"),
             ]
@@ -100,6 +105,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .target(
@@ -117,6 +123,7 @@ let package = Package(
                 .product(name: "Path", package: "path", condition: .when(traits: ["Release"])),
                 .product(name: "Plist", package: "plist", condition: .when(traits: ["Release"])),
                 .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
+                .product(name: "Version", package: "version", condition: .when(traits: ["Release"])),
             ]
         ),
         .testTarget(
@@ -137,6 +144,7 @@ let package = Package(
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .testTarget(

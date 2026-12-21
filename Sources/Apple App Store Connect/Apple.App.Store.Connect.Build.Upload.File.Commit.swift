@@ -10,8 +10,8 @@ extension Apple.App.Store.Connect.Build.Upload.File {
             self.data = data
         }
 
-        public init(file: String) {
-            self.data = .init(type: "buildUploadFiles", id: file, attributes: .init(uploaded: true))
+        public init(id: String) {
+            self.data = .init(type: "buildUploadFiles", id: id, attributes: .init(uploaded: true))
         }
     }
 }
