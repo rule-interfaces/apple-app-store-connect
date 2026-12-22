@@ -32,3 +32,6 @@ extension Apple.App.Store.Connect.Content.Reply: Coding {
         buffer.content = output.bytes
     }
 }
+
+extension Apple.App.Store.Connect.Content.Reply: Swift.Equatable {}
+extension Apple.App.Store.Connect.Content.Reply: Swift.Hashable {}

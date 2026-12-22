@@ -131,4 +131,72 @@ struct `Apple.App.Store.Connect.Records Tests` {
         changed[changed.endIndex - 1] = Byte(bitPattern: 0xFF)
         #expect(throws: Connect.Content.Archive.Error.corrupted) { try Connect.Content(bytes: changed).inflated() }
     }
+
+    @Test
+    func `the address of a request a router reads is the one asked`() async throws {
+        let seen = Seen()
+        _ = try await Connect.Records(sending: Self.answer(200, #"{"data":[]}"#, into: seen)).page(.builds(app: "A1"))
+        var request = try #require(seen.all.first)
+
+        #expect(try Connect.Address.Part().parse(&request) == .builds(app: "A1"))
+    }
+
+    @Test
+    func `a page written out is the JSON it was read from`() throws {
+        let text = #"{"data":[{"type":"apps","id":"1"}]}"#
+        #expect(try Connect.Page.serialize(Connect.Page(jsonString: text)).serialize() == text)
+    }
+
+    @Test
+    func `the bodies of the requests are written as they are read`() throws {
+        let report = Connect.Analytics.Request.Creation(.snapshot, app: "A1")
+        #expect(report.json.serialize().contains(#""accessType":"ONE_TIME_SNAPSHOT""#))
+        #expect(try Connect.Analytics.Request.Creation(json: report.json) == report)
+        let upload =
+            #"{"data":{"type":"buildUploads","attributes":{"cfBundleShortVersionString":"1.2","cfBundleVersion":"7","platform":"IOS"},"relationships":{"app":{"data":{"type":"apps","id":"A1"}}}}}"#
+        #expect(try Connect.Build.Upload.Creation(jsonString: upload).json.serialize() == upload)
+        let file =
+            #"{"data":{"type":"buildUploadFiles","attributes":{"assetType":"ASSET","fileName":"Example.ipa","fileSize":5,"uti":"com.apple.ipa"},"relationships":{"buildUpload":{"data":{"type":"buildUploads","id":"U1"}}}}}"#
+        #expect(try Connect.Build.Upload.File.Creation(jsonString: file).json.serialize() == file)
+        let commit = Connect.Build.Upload.File.Commit(id: "F1")
+        #expect(try Connect.Build.Upload.File.Commit(json: commit.json) == commit)
+    }
+
+    @Test
+    func `a segment gives the address its file is at`() throws {
+        let record = try Connect.Record(JSON.parse(#"{"type":"t","id":"1","attributes":{"url":"https://a.example.com/1.gz"}}"#))
+        #expect(try record.attributes() == Connect.Analytics.Segment(url: IETF.RFC.`3986`.URI(unchecked: "https://a.example.com/1.gz")))
+    }
+
+    @Test
+    func `a gzip member that names its file is read past the name`() throws {
+        var named = Array(Self.archive)
+        named[3] = Byte(bitPattern: 0x08)
+        named.insert(contentsOf: [0x61, 0x00].map { (byte: UInt8) in Byte(bitPattern: byte) }, at: 10)
+        #expect(try Connect.Content(bytes: named).inflated() == Connect.Content(bytes: Self.archive).inflated())
+    }
+
+    @Test
+    func `content is written as a response, and an answer without a body reads as no bytes`() throws {
+        var response = HTTP.Router.Response(status: .internalServerError, headers: [], content: nil)
+        try Connect.Content.Reply().serialize(Connect.Content(bytes: Self.archive), into: &response)
+        #expect(response.status == .ok && response.content == Self.archive)
+        var empty = HTTP.Router.Response(status: .ok, headers: [], content: nil)
+        #expect(try Connect.Content.Reply().parse(&empty).bytes.isEmpty)
+    }
+
+    @Test
+    func `a refusal written as a response reads back with its errors`() throws {
+        let refused = Connect.Failure.refused(
+            try Connect.Error(jsonString: #"{"errors":[{"status":"409","code":"STATE_ERROR","title":"Taken"}]}"#),
+            .conflict
+        )
+        var response = HTTP.Router.Response(status: .ok, headers: [], content: nil)
+        try Connect.Failure.Refusal().serialize(refused, into: &response)
+        #expect(response.status == .conflict)
+        #expect(response.headers[.contentType].first?.text == "application/json")
+        #expect(try Connect.Failure.Refusal().parse(&response) == refused)
+        #expect(throws: HTTP.Router.Error.unprintable) { try Connect.Failure.Refusal().serialize(.unreachable, into: &response) }
+    }
+
 }

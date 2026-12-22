@@ -1,4 +1,6 @@
 import Apple_App_Store_Connect
+import HTTP
+import IETF_RFC_9110
 import JSON
 import Testing
 import Time
@@ -51,4 +53,12 @@ struct `Apple.App.Store.Connect.Webhook Tests` {
         let json = try JSON.parse(#"{"data":{"type":"webhookPings"}}"#)
         #expect(throws: JSON.Error.self) { try Apple.App.Store.Connect.Webhook.Event(json) }
     }
+
+    @Test
+    func `the signature is found under the header name Apple sends`() throws {
+        let headers: IETF.RFC.`9110`.Message.Headers = [HTTP.Field(name: .init(unchecked: "x-apple-signature"), value: .init(unchecked: Self.header))]
+        let text = try #require(headers[Apple.App.Store.Connect.Webhook.Signature.field].first?.text)
+        #expect(try #require(Apple.App.Store.Connect.Webhook.Signature(text)).verifies(Self.body, secret: Self.secret))
+    }
+
 }

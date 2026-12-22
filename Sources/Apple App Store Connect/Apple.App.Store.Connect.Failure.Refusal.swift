@@ -52,3 +52,6 @@ extension Apple.App.Store.Connect.Failure.Refusal: Coding {
         buffer.content = text.map(Byte.init(bitPattern:))
     }
 }
+
+extension Apple.App.Store.Connect.Failure.Refusal: Swift.Equatable {}
+extension Apple.App.Store.Connect.Failure.Refusal: Swift.Hashable {}

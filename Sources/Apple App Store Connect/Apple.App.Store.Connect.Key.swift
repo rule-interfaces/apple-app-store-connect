@@ -35,7 +35,7 @@ extension Apple.App.Store.Connect {
             } catch {
                 throw .unreadable
             }
-            guard inner.parameters == nil || inner.parameters == .secp256r1 else { throw .notP256 }
+            if let parameters = inner.parameters, parameters != .secp256r1 { throw .notP256 }
             let key: NIST.FIPS.`1865`.ECDSA.P256.PrivateKey
             do throws(NIST.FIPS.`1865`.ECDSA.P256.Error) {
                 key = try NIST.FIPS.`1865`.ECDSA.P256.PrivateKey(rawRepresentation: Self.padded(inner.privateKey))
@@ -58,3 +58,6 @@ extension Apple.App.Store.Connect.Key {
 
     public var verifier: NIST.FIPS.`1865`.ECDSA.P256.PublicKey { privateKey.publicKey }
 }
+
+extension Apple.App.Store.Connect.Key: Swift.Equatable {}
+extension Apple.App.Store.Connect.Key: Swift.Hashable {}

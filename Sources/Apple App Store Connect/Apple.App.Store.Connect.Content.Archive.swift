@@ -9,7 +9,7 @@ extension Apple.App.Store.Connect.Content {
 extension Apple.App.Store.Connect.Content {
     public func inflated() throws(Archive.Error) -> [Byte] {
         var output: [Byte] = []
-        var rest = bytes[...]
+        var rest = ArraySlice(bytes)
         repeat {
             let start = try Archive.start(rest)
             let member: [Byte]

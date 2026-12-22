@@ -26,7 +26,7 @@ extension Apple.App.Store.Connect {
             let signature = key.signature(for: unsigned.signingInput.map(\.bitPattern))
             do throws(IETF.RFC.`7519`.JWT.Error) {
                 let signed = try IETF.RFC.`7519`.JWT(header: header, payload: payload, signature: signature.rawRepresentation.map(Byte.init(bitPattern:)))
-                self.description = Swift.String(describing: signed)
+                self.description = signed.rawValue
             } catch {
                 throw .identifier
             }

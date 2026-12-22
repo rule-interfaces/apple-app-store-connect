@@ -72,6 +72,18 @@
         }
 
         @Test
+        func `a transport that fails leaves App Store Connect unreachable, and a refusal without errors says so`() async throws {
+            let dead = HTTP.Client { _ throws(HTTP.Client.Error) in throw .malformed }
+            await #expect(throws: Apple.App.Store.Connect.Build.Delivery.Failure.api(.unreachable)) {
+                try await Self.delivery(over: dead).deliver(Self.package)
+            }
+            #expect(
+                Apple.App.Store.Connect.Build.Delivery.Failure.api(.refused(nil, .internalServerError)).description
+                    == "Apple refused the request with 500: no reason given"
+            )
+        }
+
+        @Test
         func `a package is delivered: app, upload, file, each part, commit`() async throws {
             let seen = Seen()
 
