@@ -5,6 +5,12 @@
     import HTTP
     import HTTP_Client
     import IETF_RFC_9110
+    #if os(Windows)
+        import Microsoft_Windows_32_Kernel_File
+    #else
+        import ISO_9945_Kernel_File
+    #endif
+    import Path
     import Synchronization
     import Testing
     import Version
@@ -54,7 +60,7 @@
 
         static let package = Apple.App.Store.Connect.Build.Delivery.Package(
             bytes: [1, 2, 3, 4, 5].map(Byte.init(bitPattern:)),
-            name: "Example.ipa",
+            name: Path.Component(unchecked: "Example.ipa"),
             bundle: "com.example.app",
             version: Version.Opaque("1.2"),
             build: Version.Opaque("7"),
