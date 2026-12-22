@@ -75,7 +75,6 @@ let package = Package(
                 .product(name: "IETF RFC 1951", package: "ietf-rfc-1951"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 5480", package: "ietf-rfc-5480"),
                 .product(name: "IETF RFC 5915", package: "ietf-rfc-5915"),
                 .product(name: "IETF RFC 5958", package: "ietf-rfc-5958"),
@@ -151,7 +150,6 @@ let package = Package(
                 .product(name: "JSON", package: "json"),
                 .product(name: "Time", package: "time"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "IETF RFC 7468", package: "ietf-rfc-7468"),
                 .product(name: "NIST FIPS 186-5", package: "nist-fips-186-5"),
             ]
         ),
