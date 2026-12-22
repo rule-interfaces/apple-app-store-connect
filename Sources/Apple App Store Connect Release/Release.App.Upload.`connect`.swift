@@ -8,6 +8,11 @@
     public import HTTP
     public import HTTP_Client
     import HTTP_Router_Interface
+    #if os(Windows)
+        import Microsoft_Windows_32_Kernel_File
+    #else
+        import ISO_9945_Kernel_File
+    #endif
     import Path
     import Plist
     public import Release_App
@@ -87,7 +92,13 @@
             } catch {
                 throw .init("could not read \(folder.string)/\(name)")
             }
-            return .init(bytes: bytes, name: name, bundle: bundle, version: Version.Opaque(version), build: Version.Opaque(build), platform: target)
+            let component: Path::Path.Component
+            do {
+                component = try Path::Path.Component(name)
+            } catch {
+                throw .init("\(name) is not a file name: \(error)")
+            }
+            return .init(bytes: bytes, name: component, bundle: bundle, version: Version.Opaque(version), build: Version.Opaque(build), platform: target)
         }
     }
 #endif
