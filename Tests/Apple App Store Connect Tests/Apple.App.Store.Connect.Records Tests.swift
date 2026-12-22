@@ -128,7 +128,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
         #expect(throws: Connect.Content.Archive.Error.self) { try Connect.Content(bytes: Self.archive.dropLast()).inflated() }
         #expect(throws: Connect.Content.Archive.Error.malformed) { try Connect.Content(bytes: []).inflated() }
         var changed = Self.archive
-        changed[changed.count - 1] = Byte(bitPattern: 0xFF)
+        changed[changed.endIndex - 1] = Byte(bitPattern: 0xFF)
         #expect(throws: Connect.Content.Archive.Error.corrupted) { try Connect.Content(bytes: changed).inflated() }
     }
 }
