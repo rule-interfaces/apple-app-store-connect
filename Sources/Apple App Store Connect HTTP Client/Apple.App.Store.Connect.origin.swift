@@ -3,6 +3,7 @@
     public import HTTP
     public import HTTP_Client
     public import IETF_RFC_3986
+    import IETF_RFC_6750
     import IETF_RFC_9110
 
     extension Apple.App.Store.Connect {
@@ -13,7 +14,7 @@
                 return
                     try client
                     .origin(origin)
-                    .bearer(token.description)
+                    .bearer(IETF.RFC.`6750`.Bearer(token: token.description))
                     .header(IETF.RFC.`9110`.Field(name: .init(unchecked: "Accept"), value: .init(unchecked: "application/json")))
             } catch {
                 throw .identifier
