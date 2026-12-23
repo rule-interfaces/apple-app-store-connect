@@ -29,7 +29,7 @@ struct `Apple.App.Store.Connect.Token Tests` {
         let payload = try #require(Self.decode(parts[1]))
         #expect(header == #"{"alg":"ES256","kid":"ABC123DEFG","typ":"JWT"}"#)
         #expect(payload == #"{"iss":"69a6de70-03db-47e3-e053-5b8c7c11a4d1","iat":1800000000,"exp":1800001200,"aud":"appstoreconnect-v1"}"#)
-        let signature = try NIST.FIPS.`1865`.ECDSA.P256.Signature(rawRepresentation: Self.bytes(parts[2]))
+        let signature = try NIST.FIPS.`186-5`.ECDSA.P256.Signature(rawRepresentation: Self.bytes(parts[2]))
         #expect(key.verifier.isValidSignature(signature, for: Array((parts[0] + "." + parts[1]).utf8)))
     }
 
