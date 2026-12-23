@@ -84,8 +84,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Apple.App.Store.Connect.Build.Uploads` (struct)
 - `Apple.App.Store.Connect.Build.Uploads.Interface` (protocol)
 - `Apple.App.Store.Connect.Content` (struct)
-- `Apple.App.Store.Connect.Content.Archive` (enum)
-- `Apple.App.Store.Connect.Content.Archive.Error` (enum)
 - `Apple.App.Store.Connect.Content.Reply` (struct)
 - `Apple.App.Store.Connect.Content.Reply.Body` (typealias)
 - `Apple.App.Store.Connect.Content.Reply.Buffer` (typealias)

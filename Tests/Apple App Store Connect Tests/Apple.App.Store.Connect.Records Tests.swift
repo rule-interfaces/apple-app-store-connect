@@ -3,6 +3,7 @@ import Byte
 import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
+import IETF_RFC_1952
 import IETF_RFC_3986
 import IETF_RFC_9110
 import JSON
@@ -125,11 +126,11 @@ struct `Apple.App.Store.Connect.Records Tests` {
     func `a gzip file of two members is read whole, and a cut or changed one is refused`() throws {
         let text = "Date\tDownloads\n" + String(repeating: "2026-10-27\t0\n", count: 40)
         #expect(try Connect.Content(bytes: Self.archive).inflated().map(\.bitPattern) == Array(text.utf8))
-        #expect(throws: Connect.Content.Archive.Error.self) { try Connect.Content(bytes: Self.archive.dropLast()).inflated() }
-        #expect(throws: Connect.Content.Archive.Error.malformed) { try Connect.Content(bytes: []).inflated() }
+        #expect(throws: IETF.RFC.`1952`.Error.truncated) { try Connect.Content(bytes: Self.archive.dropLast()).inflated() }
+        #expect(throws: IETF.RFC.`1952`.Error.truncated) { try Connect.Content(bytes: []).inflated() }
         var changed = Self.archive
         changed[changed.endIndex - 1] = Byte(bitPattern: 0xFF)
-        #expect(throws: Connect.Content.Archive.Error.corrupted) { try Connect.Content(bytes: changed).inflated() }
+        #expect(throws: IETF.RFC.`1952`.Error.length) { try Connect.Content(bytes: changed).inflated() }
     }
 
     @Test
