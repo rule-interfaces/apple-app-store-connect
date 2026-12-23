@@ -12,9 +12,9 @@ extension Apple.App.Store.Connect {
 
         public let issuer: Swift.String
 
-        let privateKey: NIST.FIPS.`1865`.ECDSA.P256.PrivateKey
+        let privateKey: NIST.FIPS.`186-5`.ECDSA.P256.PrivateKey
 
-        public init(id: Swift.String, issuer: Swift.String, privateKey: NIST.FIPS.`1865`.ECDSA.P256.PrivateKey) {
+        public init(id: Swift.String, issuer: Swift.String, privateKey: NIST.FIPS.`186-5`.ECDSA.P256.PrivateKey) {
             self.id = id
             self.issuer = issuer
             self.privateKey = privateKey
@@ -36,9 +36,9 @@ extension Apple.App.Store.Connect {
                 throw .unreadable
             }
             if let parameters = inner.parameters, parameters != .secp256r1 { throw .notP256 }
-            let key: NIST.FIPS.`1865`.ECDSA.P256.PrivateKey
-            do throws(NIST.FIPS.`1865`.ECDSA.P256.Error) {
-                key = try NIST.FIPS.`1865`.ECDSA.P256.PrivateKey(rawRepresentation: Self.padded(inner.privateKey))
+            let key: NIST.FIPS.`186-5`.ECDSA.P256.PrivateKey
+            do throws(NIST.FIPS.`186-5`.ECDSA.P256.Error) {
+                key = try NIST.FIPS.`186-5`.ECDSA.P256.PrivateKey(rawRepresentation: Self.padded(inner.privateKey))
             } catch {
                 throw .invalid
             }
@@ -52,11 +52,11 @@ extension Apple.App.Store.Connect.Key {
         [UInt8](repeating: 0, count: Swift.max(0, 32 - scalar.count)) + scalar
     }
 
-    func signature(for message: [UInt8]) -> NIST.FIPS.`1865`.ECDSA.P256.Signature {
+    func signature(for message: [UInt8]) -> NIST.FIPS.`186-5`.ECDSA.P256.Signature {
         privateKey.signature(for: message)
     }
 
-    public var verifier: NIST.FIPS.`1865`.ECDSA.P256.PublicKey { privateKey.publicKey }
+    public var verifier: NIST.FIPS.`186-5`.ECDSA.P256.PublicKey { privateKey.publicKey }
 }
 
 extension Apple.App.Store.Connect.Key: Swift.Equatable {}
