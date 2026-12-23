@@ -1,6 +1,6 @@
 public import Byte
+import CRC
 import IETF_RFC_1951
-import ISO_21320
 
 extension Apple.App.Store.Connect.Content {
     @frozen public enum Archive {}
@@ -46,7 +46,7 @@ extension Apple.App.Store.Connect.Content.Archive {
     }
 
     static func rest(_ stream: ArraySlice<Byte>, after member: [Byte]) throws(Error) -> ArraySlice<Byte> {
-        let trailer = [ISO.`21320`.CRC.`32`.checksum(member), UInt32(truncatingIfNeeded: member.count)].flatMap { value in
+        let trailer = [CRC<UInt32>.checksum(member, .v42), UInt32(truncatingIfNeeded: member.count)].flatMap { value in
             stride(from: 0, to: 32, by: 8).map { UInt8(truncatingIfNeeded: value >> UInt32($0)) }
         }
         var index = stream.startIndex

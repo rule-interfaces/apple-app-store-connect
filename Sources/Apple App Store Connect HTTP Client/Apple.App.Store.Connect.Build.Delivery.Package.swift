@@ -34,7 +34,7 @@
             }
         }
     }
-#endif
 
-extension Apple.App.Store.Connect.Build.Delivery.Package: Swift.Equatable {}
-extension Apple.App.Store.Connect.Build.Delivery.Package: Swift.Hashable {}
+    extension Apple.App.Store.Connect.Build.Delivery.Package: Swift.Equatable {}
+    extension Apple.App.Store.Connect.Build.Delivery.Package: Swift.Hashable {}
+#endif
