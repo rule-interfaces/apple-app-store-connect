@@ -1,8 +1,4 @@
 extension Apple.App.Store.Connect.Address {
-    public static func app(_ app: String, _ part: App) -> Self {
-        Self(["apps", app] + (part == .app ? [] : [part.rawValue]), part.query)
-    }
-
     public static func testers(app: String) -> Self {
         Self(["betaTesters"], [("filter[apps]", app), ("limit", "200")])
     }

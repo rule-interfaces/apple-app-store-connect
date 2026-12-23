@@ -36,3 +36,9 @@ extension Apple.App.Store.Connect.Address.App {
         }
     }
 }
+
+extension Apple.App.Store.Connect.Address {
+    public static func app(_ app: String, _ part: App) -> Self {
+        Self(["apps", app] + (part == .app ? [] : [part.rawValue]), part.query)
+    }
+}
