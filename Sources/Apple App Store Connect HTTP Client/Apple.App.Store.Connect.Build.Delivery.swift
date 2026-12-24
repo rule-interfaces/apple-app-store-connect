@@ -62,8 +62,11 @@
             } catch {
                 throw .part(offset: part.offset, "the part's headers do not read")
             }
+            guard let method = IETF.RFC.`9110`.Method(rawValue: part.method) else {
+                throw .part(offset: part.offset, "the part's method is not a token")
+            }
             let request = IETF.RFC.`9110`.Message.Request<[Byte]>(
-                method: IETF.RFC.`9110`.Method(rawValue: part.method),
+                method: method,
                 target: .resource(part.url),
                 headers: IETF.RFC.`9110`.Message.Headers(headers),
                 content: Array(bytes[Int(bitPattern: part.offset)..<Int(bitPattern: part.offset + part.length)])
