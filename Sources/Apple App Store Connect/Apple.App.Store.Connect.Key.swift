@@ -52,10 +52,6 @@ extension Apple.App.Store.Connect.Key {
         [UInt8](repeating: 0, count: Swift.max(0, 32 - scalar.count)) + scalar
     }
 
-    func signature(for message: [UInt8]) -> NIST.FIPS.`186-5`.ECDSA.P256.Signature {
-        privateKey.signature(for: message)
-    }
-
     public var verifier: NIST.FIPS.`186-5`.ECDSA.P256.PublicKey { privateKey.publicKey }
 }
 

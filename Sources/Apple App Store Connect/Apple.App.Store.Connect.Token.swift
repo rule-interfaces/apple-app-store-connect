@@ -1,6 +1,7 @@
 import Byte
 public import Cardinal
-import IETF_RFC_7519
+import IETF_RFC_7515
+import IETF_RFC_7518
 
 extension Apple.App.Store.Connect {
     public struct Token: Sendable, Hashable, CustomStringConvertible {
@@ -13,20 +14,18 @@ extension Apple.App.Store.Connect {
         ) throws(Apple.App.Store.Connect.Token.Error) {
             guard lifetime >= 1, lifetime <= Self.lifetime else { throw .lifetime(lifetime) }
             guard Self.plain(key.id), Self.plain(key.issuer) else { throw .identifier }
-            let header = Array(#"{"alg":"ES256","kid":"\#(key.id)","typ":"JWT"}"#.utf8).map(Byte.init(bitPattern:))
             let payload = Array(
                 #"{"iss":"\#(key.issuer)","iat":\#(issued),"exp":\#(issued + lifetime),"aud":"appstoreconnect-v1"}"#.utf8
             ).map(Byte.init(bitPattern:))
-            let unsigned: IETF.RFC.`7519`.JWT
-            do throws(IETF.RFC.`7519`.JWT.Error) {
-                unsigned = try IETF.RFC.`7519`.JWT(header: header, payload: payload, signature: [])
+            let signer = IETF.RFC.`7518`.Signer(key.privateKey)
+            let header: IETF.RFC.`7515`.Header
+            do throws(IETF.RFC.`7515`.Error) {
+                header = try IETF.RFC.`7515`.Header(algorithm: signer.algorithm.description, identifier: key.id, type: "JWT")
             } catch {
                 throw .identifier
             }
-            let signature = key.signature(for: unsigned.signingInput.map(\.bitPattern))
-            do throws(IETF.RFC.`7519`.JWT.Error) {
-                let signed = try IETF.RFC.`7519`.JWT(header: header, payload: payload, signature: signature.rawRepresentation.map(Byte.init(bitPattern:)))
-                self.description = signed.rawValue
+            do throws(IETF.RFC.`7518`.Error) {
+                self.description = try IETF.RFC.`7515`.JWS(header: header, payload: payload).signed(by: signer).description
             } catch {
                 throw .identifier
             }
