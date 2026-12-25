@@ -25,7 +25,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
@@ -76,7 +76,7 @@ let package = Package(
         .target(
             name: "Apple App Store Connect",
             dependencies: [
-                .product(name: "Apple", package: "apple"),
+                .product(name: "Apple", package: "apple-publications"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 1952", package: "ietf-rfc-1952"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
