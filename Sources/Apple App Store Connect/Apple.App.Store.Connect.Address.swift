@@ -8,7 +8,8 @@ extension Apple.App.Store.Connect {
 
 extension Apple.App.Store.Connect.Address {
     public init?(next link: IETF.RFC.`3986`.URI) {
-        guard let reference = link.pathAndQuery, reference.hasPrefix("/v") else { return nil }
+        let reference = link.pathAndQuery
+        guard reference.hasPrefix("/v") else { return nil }
         do throws(IETF.RFC.`3986`.Error) {
             self.init(uri: try IETF.RFC.`3986`.URI(reference))
         } catch {

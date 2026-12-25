@@ -1,4 +1,5 @@
 #if HTTPClient
+    import Product_Macro
     public import Apple_App_Store_Connect
     public import Byte
     import HTTP
@@ -16,6 +17,7 @@
     public import Version
 
     extension Apple.App.Store.Connect.Build.Delivery {
+        @Memberwise
         public struct Package: Sendable {
             public let bytes: [Byte]
             public let name: Path.Component
@@ -23,15 +25,6 @@
             public let version: Version.Opaque
             public let build: Version.Opaque
             public let platform: Apple.App.Store.Connect.Platform
-
-            public init(bytes: [Byte], name: Path.Component, bundle: String, version: Version.Opaque, build: Version.Opaque, platform: Apple.App.Store.Connect.Platform) {
-                self.bytes = bytes
-                self.name = name
-                self.bundle = bundle
-                self.version = version
-                self.build = build
-                self.platform = platform
-            }
         }
     }
 
