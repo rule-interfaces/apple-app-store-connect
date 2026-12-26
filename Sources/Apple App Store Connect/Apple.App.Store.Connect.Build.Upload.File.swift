@@ -13,16 +13,16 @@ public import Path
 extension Apple.App.Store.Connect.Build.Upload {
     @Coded
     @frozen public struct File: JSON.Coded, Hashable, Sendable {
-        public var assetType: String
+        public var assetType: Swift.String
         // swift-linter:disable:next compound identifier
         // REASON: App Store Connect names this JSON field `fileName`; the coded key is this property's name.
         public var fileName: Path.Component
         // swift-linter:disable:next compound identifier
         // REASON: App Store Connect names this JSON field `fileSize`; the coded key is this property's name.
         public var fileSize: Cardinal
-        public var uti: String
+        public var uti: Swift.String
 
-        public init(assetType: String, fileName: Path.Component, fileSize: Cardinal, uti: String) {
+        public init(assetType: Swift.String, fileName: Path.Component, fileSize: Cardinal, uti: Swift.String) {
             self.assetType = assetType
             self.fileName = fileName
             self.fileSize = fileSize

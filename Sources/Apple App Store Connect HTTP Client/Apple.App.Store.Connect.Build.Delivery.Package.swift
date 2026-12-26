@@ -21,7 +21,7 @@
         public struct Package: Sendable {
             public let bytes: [Byte]
             public let name: Path.Component
-            public let bundle: String
+            public let bundle: Swift.String
             public let version: Version.Opaque
             public let build: Version.Opaque
             public let platform: Apple.App.Store.Connect.Platform

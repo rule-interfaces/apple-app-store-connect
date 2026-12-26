@@ -32,12 +32,15 @@
             {"method":"PUT","url":"https://storage.example.com/a?part=2","offset":3,"length":2,"partNumber":2,"requestHeaders":[]}]},"links":{"self":"x"}}}
             """#
 
-        static func apple(apps: String = #"{"data":[{"type":"apps","id":"A1","attributes":{"bundleId":"com.example.app"}}],"links":{"self":"x"}}"#, storage: Int = 200, into seen: Seen) -> HTTP.Client
-        {
+        static func apple(
+            apps: Swift.String = #"{"data":[{"type":"apps","id":"A1","attributes":{"bundleId":"com.example.app"}}],"links":{"self":"x"}}"#,
+            storage: Int = 200,
+            into seen: Seen
+        ) -> HTTP.Client {
             HTTP.Client { request throws(HTTP.Client.Error) in
                 seen.requests.withLock { $0.append(request) }
                 let reference = request.target.reference ?? ""
-                let (code, body): (Int, String) =
+                let (code, body): (Int, Swift.String) =
                     if reference.hasPrefix("https://storage.example.com") {
                         (storage, "")
                     } else if reference.contains("/v1/apps") {
@@ -67,8 +70,8 @@
             platform: .iOS
         )
 
-        static func text(_ request: Request) -> String {
-            String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+        static func text(_ request: Request) -> Swift.String {
+            Swift.String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
         }
 
         @Test
