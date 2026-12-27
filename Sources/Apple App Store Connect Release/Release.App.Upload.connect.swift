@@ -73,9 +73,8 @@
             }
             let target = Apple.App.Store.Connect.Platform(platform)
             let suffix = target == .macOS ? ".pkg" : ".ipa"
-            let folder = try Release.App.path(
-                (archive.string.split(separator: "/", omittingEmptySubsequences: false).dropLast() + ["export-\(platform.rawValue)"]).joined(separator: "/")
-            )
+            let export = try Release.App.path("export-\(platform.rawValue)")
+            let folder = archive.parent.map { $0 / export } ?? export
             let exported: [Swift.String]
             do {
                 exported = try reading.list(at: File.Directory(folder)).map { "\($0.name)" }.filter { $0.hasSuffix(suffix) }
