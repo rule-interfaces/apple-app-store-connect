@@ -1,3 +1,3 @@
 extension Apple {
-    @frozen public enum App {}
+    public enum App {}
 }

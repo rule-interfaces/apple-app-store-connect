@@ -1,3 +1,3 @@
 extension Apple.App.Store {
-    @frozen public enum Connect {}
+    public enum Connect {}
 }

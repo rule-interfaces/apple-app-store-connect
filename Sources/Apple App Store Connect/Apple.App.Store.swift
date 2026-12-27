@@ -1,3 +1,3 @@
 extension Apple.App {
-    @frozen public enum Store {}
+    public enum Store {}
 }
