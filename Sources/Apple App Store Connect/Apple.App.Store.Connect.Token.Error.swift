@@ -5,5 +5,7 @@ extension Apple.App.Store.Connect.Token {
         case lifetime(Cardinal)
 
         case identifier
+
+        case issued(Cardinal)
     }
 }

@@ -14,8 +14,10 @@ extension Apple.App.Store.Connect {
         ) throws(Apple.App.Store.Connect.Token.Error) {
             guard lifetime >= 1, lifetime <= Self.lifetime else { throw .lifetime(lifetime) }
             guard Self.plain(key.id), Self.plain(key.issuer) else { throw .identifier }
+            let expiry: Cardinal
+            do throws(Cardinal.Error) { expiry = try issued.add.exact(lifetime) } catch { throw .issued(issued) }
             let payload = Array(
-                #"{"iss":"\#(key.issuer)","iat":\#(issued),"exp":\#(issued + lifetime),"aud":"appstoreconnect-v1"}"#.utf8
+                #"{"iss":"\#(key.issuer)","iat":\#(issued),"exp":\#(expiry),"aud":"appstoreconnect-v1"}"#.utf8
             ).map(Byte.init(bitPattern:))
             let signer = IETF.RFC.`7518`.Signer(key.privateKey)
             let header: IETF.RFC.`7515`.Header

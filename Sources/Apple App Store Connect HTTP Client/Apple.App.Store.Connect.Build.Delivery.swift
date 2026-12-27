@@ -53,7 +53,11 @@
         }
 
         func send(_ part: Apple.App.Store.Connect.Build.Upload.File.Part, of bytes: [Byte]) async throws(Failure) {
-            guard part.offset + part.length <= Cardinal(UInt(bytes.count)) else {
+            let end: Cardinal
+            do throws(Cardinal.Error) { end = try part.offset.add.exact(part.length) } catch {
+                throw .part(offset: part.offset, "the part lies outside the file's \(bytes.count) bytes")
+            }
+            guard end <= Cardinal(UInt(bytes.count)) else {
                 throw .part(offset: part.offset, "the part lies outside the file's \(bytes.count) bytes")
             }
             let headers: [IETF.RFC.`9110`.Field]
@@ -69,7 +73,7 @@
                 method: method,
                 target: .resource(part.url),
                 headers: IETF.RFC.`9110`.Message.Headers(headers),
-                content: Array(bytes[Int(bitPattern: part.offset)..<Int(bitPattern: part.offset + part.length)])
+                content: Array(bytes[Int(bitPattern: part.offset)..<Int(bitPattern: end)])
             )
             let response: IETF.RFC.`9110`.Message.Response<[Byte]>
             do throws(HTTP.Client.Error) {

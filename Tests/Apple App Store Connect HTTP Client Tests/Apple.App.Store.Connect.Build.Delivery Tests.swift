@@ -35,6 +35,7 @@
         static func apple(
             apps: Swift.String = #"{"data":[{"type":"apps","id":"A1","attributes":{"bundleId":"com.example.app"}}],"links":{"self":"x"}}"#,
             storage: Int = 200,
+            file: Swift.String = Self.file,
             into seen: Seen
         ) -> HTTP.Client {
             HTTP.Client { request throws(HTTP.Client.Error) in
@@ -48,7 +49,7 @@
                     } else if reference.hasSuffix("/v1/buildUploads") {
                         (201, #"{"data":{"type":"buildUploads","id":"U1","attributes":{"cfBundleVersion":"7"}}}"#)
                     } else if reference.hasSuffix("/v1/buildUploadFiles") || reference.hasSuffix("/v1/buildUploadFiles/F1") {
-                        (request.method == .post ? 201 : 200, Self.file)
+                        (request.method == .post ? 201 : 200, file)
                     } else {
                         (404, #"{"errors":[{"status":"404","code":"NOT_FOUND","title":"Not found"}]}"#)
                     }
@@ -132,6 +133,19 @@
                 try await Self.delivery(over: Self.apple(storage: 403, into: seen)).deliver(Self.package)
             }
             #expect(!seen.all.contains { $0.method == .patch })
+        }
+
+        @Test
+        func `a part whose end no number can hold lies outside the file`() async throws {
+            let seen = Seen()
+            let file = Self.file.replacing(#""offset":0,"length":3"#, with: #""offset":18446744073709551615,"length":3"#)
+
+            await #expect(
+                throws: Apple.App.Store.Connect.Build.Delivery.Failure.part(offset: 18_446_744_073_709_551_615, "the part lies outside the file's 5 bytes")
+            ) {
+                try await Self.delivery(over: Self.apple(file: file, into: seen)).deliver(Self.package)
+            }
+            #expect(!seen.all.contains { $0.method == .put })
         }
 
         @Test

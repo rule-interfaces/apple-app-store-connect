@@ -42,6 +42,14 @@ struct `Apple.App.Store.Connect.Token Tests` {
     }
 
     @Test
+    func `a token whose end no number can hold is not made`() throws {
+        let key = try Self.key()
+        #expect(throws: Apple.App.Store.Connect.Token.Error.issued(18_446_744_073_709_551_615)) {
+            try Apple.App.Store.Connect.Token(key, issued: 18_446_744_073_709_551_615)
+        }
+    }
+
+    @Test
     func `text that is no private key is unreadable`() {
         #expect(throws: Apple.App.Store.Connect.Key.Error.unreadable) {
             try Apple.App.Store.Connect.Key(id: "A", issuer: "B", pem: "not a key")
