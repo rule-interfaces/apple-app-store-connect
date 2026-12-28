@@ -13,11 +13,17 @@ let package = Package(
     ],
     products: [
         .library(name: "Apple App Store Connect", targets: ["Apple App Store Connect"]),
+        .library(name: "Apple App Store Connect Token", targets: ["Apple App Store Connect Token"]),
         .library(name: "Apple App Store Connect HTTP Client", targets: ["Apple App Store Connect HTTP Client"]),
         .library(name: "Apple App Store Connect Release", targets: ["Apple App Store Connect Release"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "Apple App Store Connect HTTP Client: the API's origin and the bearer token over http-client, and the delivery of a build"),
+        .trait(name: "Token", description: "Apple App Store Connect Token: the private key and the signed bearer token"),
+        .trait(
+            name: "HTTPClient",
+            description: "Apple App Store Connect HTTP Client: the API's origin and the bearer token over http-client, and the delivery of a build",
+            enabledTraits: ["Token"]
+        ),
         .trait(
             name: "Release",
             description: "Apple App Store Connect Release: the answer to release's upload contract, over the delivery of a build",
@@ -81,15 +87,6 @@ let package = Package(
                 .product(name: "IETF RFC 1952", package: "ietf-rfc-1952"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 5480", package: "ietf-rfc-5480"),
-                .product(name: "IETF RFC 5915", package: "ietf-rfc-5915"),
-                .product(name: "IETF RFC 5958", package: "ietf-rfc-5958"),
-                .product(name: "IETF RFC 7468", package: "ietf-rfc-7468"),
-                .product(name: "IETF RFC 7515", package: "ietf-rfc-7515"),
-                .product(name: "IETF RFC 7518", package: "ietf-rfc-7518"),
-                .product(name: "ISO 8824-1", package: "iso-8824-1"),
-                .product(name: "ISO 8825-1", package: "iso-8825-1"),
-                .product(name: "NIST FIPS 186", package: "nist-fips-186"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -117,9 +114,27 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Apple App Store Connect Token",
+            dependencies: [
+                .target(name: "Apple App Store Connect"),
+                .product(name: "IETF RFC 5480", package: "ietf-rfc-5480"),
+                .product(name: "IETF RFC 5915", package: "ietf-rfc-5915"),
+                .product(name: "IETF RFC 5958", package: "ietf-rfc-5958"),
+                .product(name: "IETF RFC 7468", package: "ietf-rfc-7468"),
+                .product(name: "IETF RFC 7515", package: "ietf-rfc-7515"),
+                .product(name: "IETF RFC 7518", package: "ietf-rfc-7518"),
+                .product(name: "ISO 8824-1", package: "iso-8824-1"),
+                .product(name: "ISO 8825-1", package: "iso-8825-1"),
+                .product(name: "NIST FIPS 186", package: "nist-fips-186"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
+        ),
+        .target(
             name: "Apple App Store Connect HTTP Client",
             dependencies: [
                 .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect Token"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Client", package: "http-client"),
@@ -140,6 +155,7 @@ let package = Package(
             name: "Apple App Store Connect Release",
             dependencies: [
                 .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect Token"),
                 .target(name: "Apple App Store Connect HTTP Client"),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Release"])),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Release"])),
@@ -169,6 +185,12 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Time", package: "time"),
+            ]
+        ),
+        .testTarget(
+            name: "Apple App Store Connect Token Tests",
+            dependencies: [
+                .target(name: "Apple App Store Connect Token"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "NIST FIPS 186", package: "nist-fips-186"),
             ]
@@ -177,6 +199,7 @@ let package = Package(
             name: "Apple App Store Connect HTTP Client Tests",
             dependencies: [
                 .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect Token"),
                 .target(name: "Apple App Store Connect HTTP Client"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
@@ -192,6 +215,7 @@ let package = Package(
             name: "Apple App Store Connect Release Tests",
             dependencies: [
                 .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect Token"),
                 .target(name: "Apple App Store Connect Release"),
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Release"])),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["Release"])),

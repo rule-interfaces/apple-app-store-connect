@@ -1,3 +1,4 @@
+public import Cardinal
 public import IETF_RFC_3986
 public import JSON
 import JSON_IETF_RFC_3986

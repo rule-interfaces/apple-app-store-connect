@@ -1,5 +1,6 @@
 #if Release
     public import Apple_App_Store_Connect
+    public import Apple_App_Store_Connect_Token
     import Apple_App_Store_Connect_HTTP_Client
     import Byte
     public import Cardinal

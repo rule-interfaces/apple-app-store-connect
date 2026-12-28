@@ -1,5 +1,6 @@
 #if HTTPClient
     import Apple_App_Store_Connect
+    import Apple_App_Store_Connect_Token
     import Apple_App_Store_Connect_HTTP_Client
     import Byte
     import HTTP

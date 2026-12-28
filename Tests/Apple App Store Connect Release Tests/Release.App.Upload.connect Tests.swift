@@ -1,5 +1,6 @@
 #if Release
     import Apple_App_Store_Connect
+    import Apple_App_Store_Connect_Token
     import Apple_App_Store_Connect_Release
     import Byte
     import File_System

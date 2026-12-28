@@ -1,3 +1,4 @@
+public import Cardinal
 public import JSON
 public import JSON_Macros
 public import Path
