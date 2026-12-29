@@ -49,6 +49,15 @@ struct `Apple.App.Store.Connect.Webhook Tests` {
     }
 
     @Test
+    func `an event is read from a delivery only where its signature verifies`() throws {
+        let body = Array(#"{"data":{"type":"webhookPings","id":"1"}}"#.utf8)
+        let signature = Apple.App.Store.Connect.Webhook.Signature(of: body, secret: Self.secret)
+        let event = try Apple.App.Store.Connect.Webhook.Event(body, signed: signature, secret: Self.secret)
+        #expect(event?.resource == .init(type: "webhookPings", id: "1"))
+        #expect(try Apple.App.Store.Connect.Webhook.Event(body, signed: signature, secret: "another") == nil)
+    }
+
+    @Test
     func `a payload without a type and an id is no event`() throws {
         let json = try JSON.parse(#"{"data":{"type":"webhookPings"}}"#)
         #expect(throws: JSON.Error.self) { try Apple.App.Store.Connect.Webhook.Event(json) }

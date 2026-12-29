@@ -28,3 +28,10 @@ extension Apple.App.Store.Connect.Webhook.Event {
         )
     }
 }
+
+extension Apple.App.Store.Connect.Webhook.Event {
+    public init?(_ body: [UInt8], signed signature: Apple.App.Store.Connect.Webhook.Signature, secret: String) throws(JSON.Error) {
+        guard signature.verifies(body, secret: secret) else { return nil }
+        try self.init(JSON.parse(String(decoding: body, as: UTF8.self)))
+    }
+}
