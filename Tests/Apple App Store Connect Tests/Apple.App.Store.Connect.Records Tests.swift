@@ -46,7 +46,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
         let record = try #require(try page.records.first)
         #expect(record.resource == .init(type: "builds", id: "b1"))
         #expect(record.created?.seconds == 1_796_148_000)
-        #expect(record.json.serialize().contains(#""size":1.50"#))
+        #expect(try record.json.serialize().contains(#""size":1.50"#))
         #expect(try page.next?.uri.value == "/v1/builds?cursor=a%3D&limit=200")
     }
 
@@ -151,7 +151,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
     @Test
     func `the bodies of the requests are written as they are read`() throws {
         let report = Connect.Analytics.Request.Creation(.snapshot, app: "A1")
-        #expect(report.json.serialize().contains(#""accessType":"ONE_TIME_SNAPSHOT""#))
+        #expect(try report.json.serialize().contains(#""accessType":"ONE_TIME_SNAPSHOT""#))
         #expect(try Connect.Analytics.Request.Creation(json: report.json) == report)
         let upload =
             #"{"data":{"type":"buildUploads","attributes":{"cfBundleShortVersionString":"1.2","cfBundleVersion":"7","platform":"IOS"},"relationships":{"app":{"data":{"type":"apps","id":"A1"}}}}}"#
