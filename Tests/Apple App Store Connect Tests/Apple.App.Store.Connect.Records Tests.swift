@@ -151,7 +151,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
     @Test
     func `the bodies of the requests are written as they are read`() throws {
         let report = Connect.Analytics.Request.Creation(.snapshot, app: "A1")
-        #expect(report.json.serialize().contains(#""accessType":"ONE_TIME_SNAPSHOT""#))
+        #expect(try report.json.serialize().contains(#""accessType":"ONE_TIME_SNAPSHOT""#))
         #expect(try Connect.Analytics.Request.Creation(json: report.json) == report)
         let upload =
             #"{"data":{"type":"buildUploads","attributes":{"cfBundleShortVersionString":"1.2","cfBundleVersion":"7","platform":"IOS"},"relationships":{"app":{"data":{"type":"apps","id":"A1"}}}}}"#
