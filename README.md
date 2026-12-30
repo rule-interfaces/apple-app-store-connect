@@ -1,26 +1,55 @@
 # apple-app-store-connect
 
+An unofficial interface for the Apple API. Not affiliated with or endorsed by Apple.
+
 Apple's App Store Connect web API, for Swift
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/apple-app-store-connect", branch: "main")`
 - `.product(name: "Apple App Store Connect", package: "apple-app-store-connect")`
-- `.product(name: "Apple App Store Connect HTTP Client", package: "apple-app-store-connect")`
-- `.product(name: "Apple App Store Connect Release", package: "apple-app-store-connect")`
+- `.product(name: "Apple App Store Connect Token", package: "apple-app-store-connect")`, which needs `traits: ["Token"]` on the `.package` line
+- `.product(name: "Apple App Store Connect HTTP Client", package: "apple-app-store-connect")`, which needs `traits: ["HTTPClient"]` on the `.package` line
+- `.product(name: "Apple App Store Connect Release", package: "apple-app-store-connect")`, which needs `traits: ["Release"]` on the `.package` line
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
 - `Apple App Store Connect` (library)
+- `Apple App Store Connect Token` (library)
 - `Apple App Store Connect HTTP Client` (library)
 - `Apple App Store Connect Release` (library)
 
 ## Traits
 
+- `Token`
 - `HTTPClient`
 - `Release`
 
@@ -36,7 +65,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### Apple_App_Store_Connect
 
-- `Apple` (enum)
 - `Apple.App` (enum)
 - `Apple.App.Store` (enum)
 - `Apple.App.Store.Connect` (enum)
@@ -103,8 +131,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Apple.App.Store.Connect.Feedback.Screenshot` (struct)
 - `Apple.App.Store.Connect.Files` (struct)
 - `Apple.App.Store.Connect.Files.Interface` (protocol)
-- `Apple.App.Store.Connect.Key` (struct)
-- `Apple.App.Store.Connect.Key.Error` (enum)
 - `Apple.App.Store.Connect.Page` (struct)
 - `Apple.App.Store.Connect.Platform` (enum)
 - `Apple.App.Store.Connect.Record` (struct)
@@ -112,8 +138,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Apple.App.Store.Connect.Records.Interface` (protocol)
 - `Apple.App.Store.Connect.Resource` (struct)
 - `Apple.App.Store.Connect.Resource.Link` (struct)
-- `Apple.App.Store.Connect.Token` (struct)
-- `Apple.App.Store.Connect.Token.Error` (enum)
 - `Apple.App.Store.Connect.Webhook` (enum)
 - `Apple.App.Store.Connect.Webhook.Event` (struct)
 - `Apple.App.Store.Connect.Webhook.Signature` (struct)
@@ -124,20 +148,27 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Apple.App.Store.Connect.Build.Delivery.Failure` (enum)
 - `Apple.App.Store.Connect.Build.Delivery.Package` (struct)
 
+### Apple_App_Store_Connect_Token
+
+- `Apple.App.Store.Connect.Key` (struct)
+- `Apple.App.Store.Connect.Key.Error` (enum)
+- `Apple.App.Store.Connect.Token` (struct)
+- `Apple.App.Store.Connect.Token.Error` (enum)
+
 ## Operations
 
 ### `Apple.App.Store.Connect.Apps`
 
-- `find(bundle:)`: `GET /`
+- `find(bundle:)`: `GET /v1/apps`
 
 ### `Apple.App.Store.Connect.Build.Upload.Files`
 
-- `create(_:)`: `POST /`
-- `commit(id:_:)`: `PATCH /`
+- `create(_:)`: `POST /v1/buildUploadFiles`
+- `commit(id:_:)`: `PATCH /v1/buildUploadFiles/{id}`
 
 ### `Apple.App.Store.Connect.Build.Uploads`
 
-- `create(_:)`: `POST /`
+- `create(_:)`: `POST /v1/buildUploads`
 
 ### `Apple.App.Store.Connect.Files`
 
@@ -145,6 +176,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `Apple.App.Store.Connect.Records`
 
-- `report(_:)`: `GET /`
-- `page(_:)`: `GET /`
-- `request(_:)`: `POST /`
+- `report(_:)`: `GET`, route not read
+- `page(_:)`: `GET`, route not read
+- `request(_:)`: `POST /v1/analyticsReportRequests`
