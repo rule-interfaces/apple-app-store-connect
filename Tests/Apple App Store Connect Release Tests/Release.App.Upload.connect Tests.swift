@@ -11,9 +11,10 @@
     import Path
     import Release_App
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
-    @Suite(.serialized, .timeLimit(.minutes(1)))
+    @Suite(.serialized, .hang)
     struct `Release.App.Upload.connect Tests` {
         typealias Request = IETF.RFC.`9110`.Message.Request<[Byte]>
 

@@ -77,6 +77,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "App", condition: .when(traits: ["Release"]))]
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -185,6 +186,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
                 .product(name: "Time", package: "time"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -209,6 +211,7 @@ let package = Package(
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945", condition: .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux])),
                 .product(name: "Microsoft Windows 32 Kernel File", package: "microsoft-windows-32", condition: .when(platforms: [.windows])),
                 .product(name: "Version", package: "version"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
@@ -225,6 +228,7 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Release"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Release"])),
                 .product(name: "Release App", package: "release", condition: .when(traits: ["Release"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Release"])),
             ]
         ),
     ],

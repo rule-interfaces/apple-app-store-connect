@@ -7,11 +7,12 @@ import IETF_RFC_1952
 import IETF_RFC_3986
 import IETF_RFC_9110
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Testing
 import Time
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Apple.App.Store.Connect.Records Tests` {
     typealias Connect = Apple.App.Store.Connect
 

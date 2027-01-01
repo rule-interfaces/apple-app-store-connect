@@ -13,10 +13,11 @@
     #endif
     import Path
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Version
 
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `Apple.App.Store.Connect.Build.Delivery Tests` {
         typealias Request = IETF.RFC.`9110`.Message.Request<[Byte]>
 
