@@ -88,6 +88,7 @@ let package = Package(
                 .product(name: "IETF RFC 1952", package: "ietf-rfc-1952"),
                 .product(name: "IETF RFC 2104", package: "ietf-rfc-2104"),
                 .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
