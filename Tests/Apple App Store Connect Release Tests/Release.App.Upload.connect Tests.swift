@@ -14,7 +14,7 @@
     import Standard_Library_Extensions_Test_Support
     import Testing
 
-    @Suite(.serialized, .hang)
+    @Suite(.hang)
     struct `Release.App.Upload.connect Tests` {
         typealias Request = IETF.RFC.`9110`.Message.Request<[Byte]>
 
@@ -24,10 +24,6 @@
 
             var all: [Request] { requests.withLock { $0 } }
         }
-
-        static let folder: Path::Path = "/tmp/apple-app-store-connect-release-test"
-
-        static let archive: Path::Path = "/tmp/apple-app-store-connect-release-test/Example-iOS.xcarchive"
 
         static let info = #"""
             <?xml version="1.0" encoding="UTF-8"?>
@@ -79,17 +75,21 @@
             return .connect(key: key, now: { 1_800_000_000 }, network: network, reading: .system)
         }
 
-        static func clear() {
+        static func archive(in folder: Path::Path) -> Path::Path {
+            folder / ("Example-iOS.xcarchive" as Path::Path)
+        }
+
+        static func clear(_ folder: Path::Path) {
             do {
                 try File.System.Writing.system.delete(at: folder, contents: .deleted)
             } catch {}
         }
 
-        static func prepare(exports: [Swift.String]) throws {
-            Self.clear()
+        static func prepare(_ folder: Path::Path, exports: [Swift.String]) throws {
+            Self.clear(folder)
             try File.System.Writing.system.write(
                 Self.info.utf8.map(Byte.init(bitPattern:)),
-                to: Self.archive / ("Info.plist" as Path::Path),
+                to: Self.archive(in: folder) / ("Info.plist" as Path::Path),
                 intermediates: .created,
                 options: .init()
             )
@@ -105,13 +105,14 @@
 
         @Test
         func `the exported package is delivered with the archive's bundle, version and build`() async throws {
-            try Self.prepare(exports: ["Example.ipa", "DistributionSummary.plist"])
-            defer { Self.clear() }
+            let folder: Path::Path = "/tmp/apple-app-store-connect-release-test-delivered"
+            try Self.prepare(folder, exports: ["Example.ipa", "DistributionSummary.plist"])
+            defer { Self.clear(folder) }
             let seen = Seen()
             let contract = try Self.contract(over: Self.apple(into: seen))
 
             #expect(contract.ready() == nil)
-            try await contract.send(Self.archive, for: .iOS)
+            try await contract.send(Self.archive(in: folder), for: .iOS)
 
             let requests = seen.all
             #expect(requests.map(\.method) == [.get, .post, .post, .put, .patch])
@@ -128,12 +129,13 @@
 
         @Test
         func `an archive with no exported package is not uploaded`() async throws {
-            try Self.prepare(exports: [])
-            defer { Self.clear() }
+            let folder: Path::Path = "/tmp/apple-app-store-connect-release-test-unexported"
+            try Self.prepare(folder, exports: [])
+            defer { Self.clear(folder) }
             let seen = Seen()
 
             await #expect(throws: Release.App.Failure.self) {
-                try await Self.contract(over: Self.apple(into: seen)).send(Self.archive, for: .iOS)
+                try await Self.contract(over: Self.apple(into: seen)).send(Self.archive(in: folder), for: .iOS)
             }
             #expect(seen.all.isEmpty)
         }
