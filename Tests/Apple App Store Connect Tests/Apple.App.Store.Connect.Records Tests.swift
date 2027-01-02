@@ -1,4 +1,5 @@
 import Apple_App_Store_Connect
+import Apple_App_Store_Connect_Test_Support
 import Byte
 import HTTP
 import HTTP_Router
@@ -26,7 +27,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
     static func answer(_ code: Int, _ body: String, into seen: Seen = Seen()) -> @Sendable (HTTP.Router.Request) async -> HTTP.Router.Response {
         { request in
             seen.requests.withLock { $0.append(request) }
-            return HTTP.Router.Response(status: .init(code), headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .init(code), headers: [], content: [Byte](utf8: body))
         }
     }
 
@@ -91,7 +92,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
 
         #expect(try made.records.map(\.resource.id) == ["r1"])
         #expect(
-            seen.all.first?.content.map { String(decoding: $0.map(\.bitPattern), as: UTF8.self) }
+            seen.all.first?.content.map { String(decoding: $0, as: UTF8.self) }
                 == #"{"data":{"type":"analyticsReportRequests","attributes":{"accessType":"ONGOING"},"relationships":{"app":{"data":{"type":"apps","id":"A1"}}}}}"#
         )
     }
@@ -117,11 +118,11 @@ struct `Apple.App.Store.Connect.Records Tests` {
         #expect(try Connect.Record(JSON.parse(#"{"type":"t","id":"1"}"#)).attributes() == Connect.Analytics.Report())
     }
 
-    static let archive: [Byte] = [
+    static let archive: [Byte] = [Byte](bitPatterns: [
         0x1F, 0x8B, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xFF, 0x73, 0x49, 0x2C, 0x49, 0xE5, 0x74, 0xC9, 0x2F, 0xCF, 0xCB, 0xC9, 0x4F, 0x4C, 0x29, 0xE6, 0x02, 0x00, 0xBB, 0x19, 0x37, 0x12, 0x0F,
         0x00, 0x00, 0x00, 0x1F, 0x8B, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xFF, 0x33, 0x32, 0x30, 0x32, 0xD3, 0x35, 0x34, 0xD0, 0x35, 0x32, 0xE7, 0x34, 0xE0, 0x32, 0x1A, 0xE5, 0x8C, 0x54, 0x0E,
         0x00, 0x78, 0xB9, 0x49, 0x99, 0x08, 0x02, 0x00, 0x00,
-    ].map { (byte: UInt8) in Byte(bitPattern: byte) }
+    ])
 
     @Test
     func `a gzip file of two members is read whole, and a cut or changed one is refused`() throws {
@@ -141,6 +142,13 @@ struct `Apple.App.Store.Connect.Records Tests` {
         var request = try #require(seen.all.first)
 
         #expect(try Connect.Address.Part().parse(&request) == .builds(app: "A1"))
+    }
+
+    @Test
+    func `each router reads back the call it prints`() throws {
+        #expect(try Connect.API.Laws.reads(.apps(.find(bundle: "com.example.app"))))
+        #expect(try Connect.Records.Laws.reads(.page(.builds(app: "A1"))))
+        #expect(try Connect.Files.Laws.reads(.file(IETF.RFC.`3986`.URI(unchecked: "https://storage.example.com/a.png?signature=x%2By"))))
     }
 
     @Test
@@ -174,7 +182,7 @@ struct `Apple.App.Store.Connect.Records Tests` {
     func `a gzip member that names its file is read past the name`() throws {
         var named = Array(Self.archive)
         named[3] = Byte(bitPattern: 0x08)
-        named.insert(contentsOf: [0x61, 0x00].map { (byte: UInt8) in Byte(bitPattern: byte) }, at: 10)
+        named.insert(contentsOf: [Byte](bitPatterns: [0x61, 0x00]), at: 10)
         #expect(try Connect.Content(bytes: named).inflated() == Connect.Content(bytes: Self.archive).inflated())
     }
 

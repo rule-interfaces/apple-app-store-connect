@@ -16,6 +16,7 @@ let package = Package(
         .library(name: "Apple App Store Connect Token", targets: ["Apple App Store Connect Token"]),
         .library(name: "Apple App Store Connect HTTP Client", targets: ["Apple App Store Connect HTTP Client"]),
         .library(name: "Apple App Store Connect Release", targets: ["Apple App Store Connect Release"]),
+        .library(name: "Apple App Store Connect Test Support", targets: ["Apple App Store Connect Test Support"]),
     ],
     traits: [
         .trait(name: "Token", description: "Apple App Store Connect Token: the private key and the signed bearer token"),
@@ -174,10 +175,18 @@ let package = Package(
                 .product(name: "Version", package: "version", condition: .when(traits: ["Release"])),
             ]
         ),
+        .target(
+            name: "Apple App Store Connect Test Support",
+            dependencies: [
+                .target(name: "Apple App Store Connect"),
+                .product(name: "HTTP Router Test Support", package: "http-router"),
+            ]
+        ),
         .testTarget(
             name: "Apple App Store Connect Tests",
             dependencies: [
                 .target(name: "Apple App Store Connect"),
+                .target(name: "Apple App Store Connect Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
